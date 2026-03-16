@@ -5,41 +5,30 @@ import { motion } from 'framer-motion';
 import { Heart, Share2, Rss, ArrowLeft, Mouse } from 'lucide-react';
 import HeroSneaker from '../components/three/HeroSneaker';
 import { toast } from 'sonner';
+import { sneakers } from '../data/sneakers';
 
 const SneakerDetail = () => {
   const { slug } = useParams();
   const [sneaker, setSneaker] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedSize, setSelectedSize] = useState(null);
+  
+  const IN_STOCK_SIZES = ['US 7', 'US 8', 'US 9', 'US 10', 'US 11'];
 
   useEffect(() => {
-    // Mock Fetch
-    const fetchSneaker = async () => {
-      try {
-        // const res = await api.get(`/sneakers/slug/${slug}`);
-        // setSneaker(res.data);
-        
-        // Mock data fallback
-        setTimeout(() => {
-          setSneaker({
-            id: slug,
-            name: 'Air Max Pulse Premium',
-            brand: 'Nike',
-            price: 180,
-            category: 'lifestyle',
-            releaseDate: '2025-06-12',
-            description: 'The Air Max Pulse pulls inspiration from the London music scene, bringing an underground touch to the iconic Air Max line. Its textile-wrapped midsole and vacuum-sealed accents keep it looking fresh and clean.',
-            colors: [{ name: 'Phantom', hex: '#F0EBE1' }, { name: 'Black', hex: '#000000' }],
-            sizes: ['US 7', 'US 8', 'US 9', 'US 10', 'US 11', 'US 12'],
-            imageUrl: '/images/sneakers/1.png'
-          });
-          setIsLoading(false);
-        }, 500);
-      } catch (error) {
-        console.error(error);
+    // Find sneaker from local data
+    const fetchSneaker = () => {
+      setIsLoading(true);
+      const found = sneakers.find(s => s.slug === slug || s.id === slug);
+      
+      setTimeout(() => {
+        if (found) {
+          setSneaker(found);
+        }
         setIsLoading(false);
-      }
+      }, 400); // Small delay to simulate load and run animations
     };
+    
     fetchSneaker();
   }, [slug]);
 
@@ -48,7 +37,13 @@ const SneakerDetail = () => {
   }
 
   if (!sneaker) {
-    return <div className="min-h-screen bg-dark pt-20 flex justify-center items-center">Sneaker not found</div>;
+    return (
+      <div className="min-h-screen bg-dark pt-32 pb-20 flex flex-col items-center">
+        <h1 className="text-4xl font-bold mb-4">Sneaker Not Found</h1>
+        <p className="text-muted mb-8">We couldn't find the sneaker you're looking for in our local database.</p>
+        <Link to="/discover" className="bg-primary px-6 py-3 rounded-full font-bold text-white">Return to Discover</Link>
+      </div>
+    );
   }
 
   return (
@@ -71,26 +66,26 @@ const SneakerDetail = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Left: 3D Viewer */}
-          <div className="relative h-[500px] lg:h-[700px] glass-card rounded-3xl overflow-hidden cursor-move">
+          {/* Left: 3D Viewer or Image */}
+          <div className="relative h-[500px] lg:h-[700px] glass-card rounded-3xl overflow-hidden cursor-move flex items-center justify-center p-8 bg-gradient-to-br from-surface to-dark/50">
             <div className="absolute top-4 left-4 z-10 flex gap-2">
               <div className="bg-dark/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold border border-white/10 uppercase tracking-widest text-white/70">
                 {sneaker.brand}
               </div>
-              <div className="bg-primary/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold border border-primary/30 uppercase tracking-widest text-primary flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" /> Just Dropped
-              </div>
             </div>
 
-            <Canvas camera={{ position: [0, 1, 5], fov: 45 }} dpr={[1, 2]}>
-              <Suspense fallback={null}>
-                {/* Reusing existing HeroSneaker for standard view */}
-                <HeroSneaker isHovered={false} /> 
-              </Suspense>
-            </Canvas>
+            {/* If we had specific 3D models per shoe we'd use Canvas. For now, rely on high-res local image to match "real" data request */}
+            <motion.img 
+              initial={{ scale: 0.8, opacity: 0, rotate: -5 }}
+              animate={{ scale: 1, opacity: 1, rotate: 0 }}
+              transition={{ type: "spring", damping: 20 }}
+              src={sneaker.image} 
+              alt={sneaker.name} 
+              className="w-full h-full object-cover rounded-2xl drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-0" 
+            />
 
             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-dark/60 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full text-xs text-muted flex items-center gap-2 shadow-xl">
-              <Mouse className="w-4 h-4" /> Drag to rotate • Scroll to zoom
+               Real Product View 
             </div>
           </div>
 
@@ -108,13 +103,14 @@ const SneakerDetail = () => {
 
               {/* Colorways */}
               <div className="mb-8">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-white/80 mb-3">Colorway: {sneaker.colors[0]?.name}</h3>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-white/80 mb-3">Colorway: <span className="text-white normal-case">{sneaker.colorway}</span></h3>
                 <div className="flex gap-3">
                   {sneaker.colors.map((c, i) => (
                     <button 
                       key={i}
-                      className={`w-10 h-10 rounded-full border-2 ${i === 0 ? 'border-primary' : 'border-transparent'} transition-all`}
-                      style={{ backgroundColor: c.hex }}
+                      className={`w-10 h-10 rounded-full border-2 border-white/20 transition-all hover:scale-110`}
+                      style={{ backgroundColor: c, border: c.toLowerCase() === 'white' ? '1px solid #ccc' : undefined }}
+                      title={c}
                     />
                   ))}
                 </div>
@@ -123,18 +119,18 @@ const SneakerDetail = () => {
               {/* Sizes */}
               <div className="mb-10">
                 <div className="flex justify-between items-end mb-3">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-white/80">Select Size</h3>
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-white/80">Select Size (US)</h3>
                   <button className="text-xs text-muted underline">Size Guide</button>
                 </div>
                 <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
-                  {sneaker.sizes.map(size => (
+                  {IN_STOCK_SIZES.map(size => (
                     <button 
                       key={size}
                       onClick={() => setSelectedSize(size)}
                       className={`py-3 rounded-xl border font-mono text-sm transition-all ${
                         selectedSize === size 
-                          ? 'border-primary bg-primary/10 text-primary' 
-                          : 'border-white/10 bg-white/5 text-white/80 hover:border-white/30'
+                          ? 'border-primary bg-primary/10 text-primary scale-95' 
+                          : 'border-white/10 bg-white/5 text-white/80 hover:border-white/30 hover:bg-white/10'
                       }`}
                     >
                       {size}
@@ -145,11 +141,20 @@ const SneakerDetail = () => {
 
               {/* Actions */}
               <div className="flex gap-4 mb-10">
-                <button className="flex-1 bg-white text-dark font-bold text-lg py-4 rounded-2xl hover:bg-gray-200 transition-colors">
+                <button 
+                  onClick={() => {
+                    if(!selectedSize) return toast.error("Please select a size first");
+                    toast.success(`${sneaker.name} added to cart!`);
+                  }}
+                  className="flex-1 bg-white text-dark font-bold text-lg py-4 rounded-2xl hover:bg-gray-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+                >
                   Add to Cart
                 </button>
-                <button className="px-6 py-4 rounded-2xl border border-white/20 hover:bg-white/5 transition-colors flex items-center justify-center group text-muted hover:text-white">
-                  <Rss className="w-5 h-5 group-hover:text-neon-blue transition-colors mr-2" /> Track Price
+                <button 
+                  onClick={() => toast.success("Price alert set! You'll be notified of drops.")}
+                  className="px-6 py-4 rounded-2xl border border-white/20 hover:bg-white/5 transition-colors flex items-center justify-center group text-muted hover:text-white"
+                >
+                  <Rss className="w-5 h-5 group-hover:text-neon-blue transition-colors mr-2" /> Track Drop
                 </button>
               </div>
 
@@ -157,16 +162,16 @@ const SneakerDetail = () => {
               <div className="bg-surface border border-white/5 rounded-2xl p-6">
                 <div className="grid grid-cols-2 gap-y-4 text-sm">
                   <div>
-                    <span className="text-muted block mb-1">Release Date</span>
-                    <span className="font-medium">{new Date(sneaker.releaseDate).toLocaleDateString()}</span>
+                    <span className="text-muted block mb-1">Release Year</span>
+                    <span className="font-medium">{sneaker.releaseYear}</span>
                   </div>
                   <div>
-                    <span className="text-muted block mb-1">Category</span>
-                    <span className="font-medium capitalize">{sneaker.category}</span>
+                    <span className="text-muted block mb-1">Segment</span>
+                    <span className="font-medium capitalize">{sneaker.purpose} • {sneaker.segment}</span>
                   </div>
                   <div>
-                    <span className="text-muted block mb-1">Style Code</span>
-                    <span className="font-mono">DZ3544-001</span>
+                    <span className="text-muted block mb-1">Market Resale Price</span>
+                    <span className="font-mono text-red-500 font-bold">${sneaker.marketPrice}</span>
                   </div>
                   <div>
                     <span className="text-muted block mb-1">Retail Price</span>

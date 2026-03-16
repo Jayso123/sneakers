@@ -52,12 +52,12 @@ const SneakerCard = ({ sneaker, matchScore }) => {
       {/* Badges */}
       <div className="flex justify-between items-start z-10 mb-2 relative" style={{ transform: "translateZ(30px)" }}>
         {matchScore ? (
-          <div className="bg-primary/20 border border-primary/50 text-white text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1">
+          <div className="bg-primary/20 border border-primary/50 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
             {matchScore}% Match
           </div>
         ) : (
-          <div className="bg-white/10 text-white/70 text-xs font-bold px-2 py-1 rounded-full uppercase tracking-wider">
+          <div className="bg-white/10 text-white/70 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider backdrop-blur-md">
             {sneaker.brand}
           </div>
         )}
@@ -68,12 +68,12 @@ const SneakerCard = ({ sneaker, matchScore }) => {
       </div>
 
       {/* Image Container */}
-      <div className="relative h-48 w-full mb-4 flex items-center justify-center transform-style-3d" style={{ transform: "translateZ(50px)" }}>
-        {sneaker.imageUrl ? (
+      <div className="relative h-48 w-full mb-4 flex items-center justify-center transform-style-3d overflow-visible" style={{ transform: "translateZ(50px)" }}>
+        {sneaker.image ? (
           <img 
-            src={sneaker.imageUrl} 
+            src={sneaker.image} 
             alt={sneaker.name} 
-            className="w-full h-full object-contain filter drop-shadow-2xl group-hover:scale-110 transition-transform duration-500 ease-out"
+            className="w-full h-full object-cover rounded-xl filter drop-shadow-2xl group-hover:scale-110 transition-transform duration-500 ease-out"
           />
         ) : (
           // Placeholder Mock
@@ -84,7 +84,7 @@ const SneakerCard = ({ sneaker, matchScore }) => {
         
         {/* Quick View Overlay on Hover */}
         <div className="absolute inset-0 bg-dark/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl flex items-center justify-center gap-4">
-          <Link to={`/sneaker/${sneaker.slug || sneaker.id}`} className="bg-white text-dark px-4 py-2 rounded-full font-bold text-sm hover:bg-primary hover:text-white transition-colors flex items-center gap-2">
+          <Link to={`/sneaker/${sneaker.slug || sneaker.id}`} className="bg-white text-dark px-4 py-2 rounded-full font-bold text-sm hover:bg-primary hover:text-white transition-colors flex items-center gap-2 shadow-xl">
             View <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -95,18 +95,23 @@ const SneakerCard = ({ sneaker, matchScore }) => {
         <h3 className="font-display font-bold text-lg leading-tight mb-1 text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-primary transition-all line-clamp-2">
           {sneaker.name}
         </h3>
-        <p className="text-sm text-muted capitalize mb-3">{sneaker.category}</p>
+        <p className="text-sm text-muted capitalize mb-3">
+          {sneaker.purpose} • {sneaker.segment}
+        </p>
         
         <div className="mt-auto flex justify-between items-end">
           <span className="font-mono font-bold text-xl text-white">
-            ${sneaker.price?.current || sneaker.price || 150}
+            ${sneaker.price}
           </span>
           
           <div className="flex gap-1 justify-end">
             {sneaker.colors?.slice(0, 3).map((c, i) => (
-              <span key={i} className="w-3 h-3 rounded-full border border-white/20" style={{ backgroundColor: c.hex || '#fff' }} />
+              <span key={i} className="w-4 h-4 rounded-full border border-white/20 shadow-sm" style={{ backgroundColor: c, 
+                // fix for white color blending in
+                border: c.toLowerCase() === 'white' ? '1px solid #ccc' : undefined
+               }} title={c} />
             ))}
-            {sneaker.colors?.length > 3 && <span className="text-xs text-muted">+{sneaker.colors.length - 3}</span>}
+            {sneaker.colors?.length > 3 && <span className="text-xs text-muted ml-1 pt-1">+{sneaker.colors.length - 3}</span>}
           </div>
         </div>
       </div>

@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, History, TrendingUp } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import useAuthStore from '../store/authStore';
 import SneakerCard from '../components/sneaker/SneakerCard';
-import api from '../lib/api';
+import { getAIRecommendations } from '../lib/recommendationEngine';
+import { sneakers } from '../data/sneakers';
 
 const Recommendations = () => {
   const { user } = useAuthStore();
@@ -11,39 +13,27 @@ const Recommendations = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const fetchRecommendations = async () => {
-      try {
-        if (user) {
-          const res = await api.get('/recommendations');
-          setRecommendations(res.data.recommendations || []);
+    // Frontend-only AI Recommendation Execution
+    const executeLocalAI = () => {
+      setIsLoading(true);
+      
+      const storedDNA = localStorage.getItem('styleDna');
+      
+      setTimeout(() => { // Simulate calculating delay
+        if (storedDNA) {
+          const preferences = JSON.parse(storedDNA);
+          const aiRecs = getAIRecommendations(preferences);
+          setRecommendations(aiRecs);
         } else {
-          // Fallback to trending if not logged in
-          const res = await api.get('/sneakers/trending');
-          if(res.data.sneakers && res.data.sneakers.length > 0) {
-            setRecommendations(res.data.sneakers);
-          } else {
-            setRecommendations([
-              { _id: '1', name: 'Air Max Pulse', brand: 'Nike', category: 'lifestyle', price: 150, imageUrl: '/images/sneakers/1.png' },
-              { _id: '2', name: 'UltraBoost Light', brand: 'Adidas', category: 'running', price: 190, imageUrl: '/images/sneakers/2.png' },
-              { _id: '3', name: '990v6 Core', brand: 'New Balance', category: 'lifestyle', price: 200, imageUrl: '/images/sneakers/3.png' },
-              { _id: '4', name: 'XT-6 Advanced', brand: 'Salomon', category: 'trail', price: 210, imageUrl: '/images/sneakers/4.png' },
-            ]);
-          }
+          // Fallback to top 4 most expensive/hyped items if no DNA is taken
+          const trending = [...sneakers].sort((a,b) => b.marketPrice - a.marketPrice).slice(0, 4);
+          setRecommendations(trending);
         }
-      } catch (error) {
-        console.error("Failed to fetch recommendations", error);
-        setRecommendations([
-          { _id: '1', name: 'Air Max Pulse', brand: 'Nike', category: 'lifestyle', price: 150, imageUrl: '/images/sneakers/1.png' },
-          { _id: '2', name: 'UltraBoost Light', brand: 'Adidas', category: 'running', price: 190, imageUrl: '/images/sneakers/2.png' },
-          { _id: '3', name: '990v6 Core', brand: 'New Balance', category: 'lifestyle', price: 200, imageUrl: '/images/sneakers/3.png' },
-          { _id: '4', name: 'XT-6 Advanced', brand: 'Salomon', category: 'trail', price: 210, imageUrl: '/images/sneakers/4.png' },
-        ]);
-      } finally {
         setIsLoading(false);
-      }
+      }, 800);
     };
 
-    fetchRecommendations();
+    executeLocalAI();
   }, [user]);
 
   if (!user && !isLoading) {
@@ -54,9 +44,9 @@ const Recommendations = () => {
         <p className="text-muted text-lg max-w-md mb-8">
           Log in and take the Style DNA quiz to see sneakers curated specifically for your unique taste.
         </p>
-        <button className="bg-primary px-8 py-3 rounded-full font-bold text-white hover:bg-neon-purple transition-colors">
+        <Link to="/login" className="bg-primary px-8 py-3 rounded-full font-bold text-white hover:bg-neon-purple transition-colors">
           Log In to Continue
-        </button>
+        </Link>
       </div>
     );
   }
@@ -71,46 +61,53 @@ const Recommendations = () => {
         
         <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 mb-4 shadow-[0_0_15px_rgba(124,58,237,0.3)]">
               <Sparkles className="w-4 h-4 text-primary" />
-              <span className="text-xs font-bold text-primary tracking-wider uppercase">Style DNA Active</span>
+              <span className="text-xs font-bold text-primary tracking-wider uppercase">Local AI Engine Active</span>
             </div>
             <h1 className="font-display font-bold text-4xl md:text-5xl mb-2">For <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50">{user?.name?.split(' ')[0] || 'You'}</span></h1>
-            <p className="text-muted">AI-curated drops based on your browsing habits and preferences.</p>
+            <p className="text-muted">AI-curated drops based on your Style DNA answers.</p>
           </div>
           
           <div className="flex gap-4">
             <button className="flex items-center gap-2 px-4 py-2 border border-white/10 rounded-xl hover:bg-white/5 transition-colors text-sm font-medium">
               <TrendingUp className="w-4 h-4 text-neon-blue" /> Trending Match
             </button>
-            <button className="flex items-center gap-2 px-4 py-2 border border-white/10 rounded-xl hover:bg-white/5 transition-colors text-sm font-medium">
-              <History className="w-4 h-4 text-cyber-pink" /> Based on History
-            </button>
+            <Link to="/quiz" className="flex items-center gap-2 px-4 py-2 border border-white/10 rounded-xl hover:bg-white/5 transition-colors text-sm font-medium">
+              <History className="w-4 h-4 text-cyber-pink" /> Retake Quiz
+            </Link>
           </div>
         </div>
 
         {/* Sneaker Grid */}
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map(i => (
-              <div key={i} className="glass-card h-[400px] rounded-2xl animate-pulse bg-white/5" />
+            {[1, 2, 3, 4].map(i => (
+              <div key={i} className="glass-card h-[400px] rounded-2xl animate-pulse bg-white/5 border border-white/5 relative overflow-hidden">
+                <div className="absolute inset-0 -translate-x-full animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-[-20deg]" />
+              </div>
             ))}
           </div>
-        ) : (
+        ) : recommendations.length > 0 ? (
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ staggerChildren: 0.1 }}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
           >
-            {recommendations.map((rec, i) => (
+            {recommendations.map((sneaker) => (
               <SneakerCard 
-                key={rec.sneakerId?._id || rec._id} 
-                sneaker={rec.sneakerId || rec} 
-                matchScore={rec.score ? Math.round(rec.score * 100) : 95 - (i * 2)} 
+                key={sneaker.id} 
+                sneaker={sneaker} 
+                matchScore={sneaker.matchScore || 95} 
               />
             ))}
           </motion.div>
+        ) : (
+          <div className="text-center py-20">
+            <p className="text-muted">No recommendations found. Try retaking the Quiz with wider preferences.</p>
+            <Link to="/quiz" className="mt-4 inline-block bg-primary px-6 py-2 rounded-full font-bold text-white">Retake Quiz</Link>
+          </div>
         )}
       </div>
     </div>

@@ -2,44 +2,43 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Check, ArrowRight, ArrowLeft } from 'lucide-react';
-import api from '../lib/api';
-import useAuthStore from '../store/authStore';
 import { toast } from 'sonner';
+import useAuthStore from '../store/authStore';
 
 const QUIZ_STEPS = [
   {
-    id: 'brands',
-    title: 'Select your top brands',
-    subtitle: 'Which logos do you wear the most?',
-    options: ['Nike', 'Adidas', 'Jordan', 'New Balance', 'Asics', 'Salomon', 'Converse', 'Vans'],
-    type: 'multi'
-  },
-  {
-    id: 'categories',
+    id: 'styles',
     title: 'What\'s your usual style?',
-    subtitle: 'How do you rock your sneakers?',
-    options: ['Lifestyle / Casual', 'Performance Running', 'Basketball', 'Skate / Street', 'High Fashion', 'Techwear / Gorpcore'],
+    subtitle: 'Pick the cuts and designs you rock the most.',
+    options: ['High-top', 'Low-top', 'Chunky/Dad Shoe', 'Sleek & Minimal'],
     type: 'multi'
   },
   {
-    id: 'price',
+    id: 'purpose',
+    title: 'Primary Use Case',
+    subtitle: 'What are you buying these for?',
+    options: ['Everyday Wear', 'Running & Training', 'Basketball & Hoops', 'Collecting & Flexing'],
+    type: 'single'
+  },
+  {
+    id: 'budget',
     title: 'Typical price range',
     subtitle: 'What do you usually spend on a fresh pair?',
-    options: ['Under $100', '$100 - $150', '$150 - $250', '$250+', 'Price doesn\'t matter'],
+    options: ['Under $150', 'Up to $250', 'Up to $500', 'Unlimited Budget'],
     type: 'single'
   },
   {
     id: 'colors',
     title: 'Color preferences',
-    subtitle: 'Pick 2 vibes you gravitate towards.',
-    options: ['All Black Everything', 'Clean White', 'Earth Tones / Neutrals', 'Neon / Bright Pops', 'Pastels'],
+    subtitle: 'Pick up to 2 vibes you gravitate towards.',
+    options: ['Black', 'White', 'Red', 'Green', 'Grey', 'Multi', 'Pastels'],
     type: 'multi'
   }
 ];
 
 const Quiz = () => {
   const [currentStep, setCurrentStep] = useState(0);
-  const [answers, setAnswers] = useState({ brands: [], categories: [], price: '', colors: [] });
+  const [answers, setAnswers] = useState({ styles: [], purpose: '', budget: '', colors: [] });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
   const { user } = useAuthStore();
@@ -60,7 +59,7 @@ const Quiz = () => {
       if (isSelected) {
         newSelection = currentSelection.filter(item => item !== option);
       } else {
-        // Limit colors to 2 for example
+        // Limit colors to 2
         if (step.id === 'colors' && currentSelection.length >= 2) return;
         newSelection = [...currentSelection, option];
       }
@@ -77,21 +76,28 @@ const Quiz = () => {
     }
   };
 
-  const finishQuiz = async () => {
+  const finishQuiz = () => {
     setIsSubmitting(true);
-    try {
-      if (user) {
-        await api.post('/users/quiz', answers);
-        toast.success('Style DNA generated successfully!');
-      } else {
-        toast.success('Preferences saved locally. Log in to sync!');
-      }
-      navigate('/recommendations');
-    } catch (error) {
-      toast.error('Failed to save quiz results.');
-    } finally {
+    
+    // Parse Budget to Number
+    let numericBudget = 5000; // Unlimited
+    if (answers.budget === 'Under $150') numericBudget = 150;
+    if (answers.budget === 'Up to $250') numericBudget = 250;
+    if (answers.budget === 'Up to $500') numericBudget = 500;
+
+    const formattedPrefs = {
+      ...answers,
+      budget: numericBudget
+    };
+
+    // Save strictly to frontend LocalStorage to act as our "backend"
+    localStorage.setItem('styleDna', JSON.stringify(formattedPrefs));
+    
+    setTimeout(() => {
+      toast.success('Style DNA generated successfully completely offline!');
       setIsSubmitting(false);
-    }
+      navigate('/recommendations');
+    }, 1200); // Simulate AI thinking for effect
   };
 
   const step = QUIZ_STEPS[currentStep];
@@ -170,7 +176,7 @@ const Quiz = () => {
             disabled={isSubmitting || (step.type === 'multi' ? answers[step.id].length === 0 : !answers[step.id])}
             className="flex items-center gap-2 px-8 py-3 bg-primary text-white rounded-full font-bold hover:bg-neon-purple transition-all disabled:opacity-50 disabled:cursor-not-allowed group"
           >
-            {isSubmitting ? 'Generating AI Profile...' : (currentStep === QUIZ_STEPS.length - 1 ? 'Calculate DNA' : 'Next')}
+            {isSubmitting ? 'Running Local AI Profile...' : (currentStep === QUIZ_STEPS.length - 1 ? 'Calculate DNA' : 'Next')}
             {!isSubmitting && <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />}
           </button>
         </div>
