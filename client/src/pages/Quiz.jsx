@@ -24,7 +24,7 @@ const QUIZ_STEPS = [
     id: 'budget',
     title: 'Typical price range',
     subtitle: 'What do you usually spend on a fresh pair?',
-    options: ['Under $150', 'Up to $250', 'Up to $500', 'Unlimited Budget'],
+    options: ['Under ₹8,000', 'Up to ₹12,000', 'Up to ₹18,000', 'Unlimited Budget'],
     type: 'single'
   },
   {
@@ -79,11 +79,11 @@ const Quiz = () => {
   const finishQuiz = () => {
     setIsSubmitting(true);
     
-    // Parse Budget to Number
-    let numericBudget = 5000; // Unlimited
-    if (answers.budget === 'Under $150') numericBudget = 150;
-    if (answers.budget === 'Up to $250') numericBudget = 250;
-    if (answers.budget === 'Up to $500') numericBudget = 500;
+    // Parse Budget to INR Number (matching sneaker prices)
+    let numericBudget = 200000; // Unlimited
+    if (answers.budget === 'Under ₹8,000') numericBudget = 8000;
+    if (answers.budget === 'Up to ₹12,000') numericBudget = 12000;
+    if (answers.budget === 'Up to ₹18,000') numericBudget = 18000;
 
     const formattedPrefs = {
       ...answers,

@@ -5,15 +5,15 @@ import { ArrowUpRight, ArrowDownRight, Bell, Search, TrendingUp } from 'lucide-r
 import { Link } from 'react-router-dom';
 
 const mockHistory = [
-  { date: 'Jan', price: 180 }, { date: 'Feb', price: 185 }, { date: 'Mar', price: 210 },
-  { date: 'Apr', price: 205 }, { date: 'May', price: 190 }, { date: 'Jun', price: 230 },
-  { date: 'Jul', price: 250 }, { date: 'Aug', price: 245 }, { date: 'Sep', price: 280 }
+  { date: 'Jan', price: 14940 }, { date: 'Feb', price: 15355 }, { date: 'Mar', price: 17430 },
+  { date: 'Apr', price: 17015 }, { date: 'May', price: 15770 }, { date: 'Jun', price: 19090 },
+  { date: 'Jul', price: 20750 }, { date: 'Aug', price: 20335 }, { date: 'Sep', price: 23240 }
 ];
 
 const trackedItems = [
-  { id: 1, name: 'Jordan 4 Retro Bred Reimagined', retail: 215, current: 280, diff: '+30%', trend: 'up', imageUrl: '/images/sneakers/6.png' },
-  { id: 2, name: 'SB Dunk Low Yuto Horigome', retail: 130, current: 350, diff: '+169%', trend: 'up', imageUrl: '/images/sneakers/7.png' },
-  { id: 3, name: 'Yeezy Boost 350 V2 Carbon Beluga', retail: 230, current: 190, diff: '-17%', trend: 'down', imageUrl: '/images/sneakers/8.png' }
+  { id: 1, name: 'Jordan 4 Retro Bred Reimagined', retail: 17845, current: 23240, diff: '+30%', trend: 'up', imageUrl: '/images/sneakers/6.png' },
+  { id: 2, name: 'SB Dunk Low Yuto Horigome', retail: 10790, current: 29050, diff: '+169%', trend: 'up', imageUrl: '/images/sneakers/7.png' },
+  { id: 3, name: 'Yeezy Boost 350 V2 Carbon Beluga', retail: 19090, current: 15770, diff: '-17%', trend: 'down', imageUrl: '/images/sneakers/8.png' }
 ];
 
 const PriceTracker = () => {
@@ -24,7 +24,7 @@ const PriceTracker = () => {
       return (
         <div className="bg-dark/90 backdrop-blur-md border border-white/10 p-4 rounded-xl shadow-xl">
           <p className="text-muted text-xs mb-1 mb-1 font-mono uppercase tracking-wider">{label}</p>
-          <p className="text-neon-blue font-mono font-bold text-lg">${payload[0].value}</p>
+          <p className="text-neon-blue font-mono font-bold text-lg">₹{payload[0].value.toLocaleString('en-IN')}</p>
         </div>
       );
     }
@@ -66,7 +66,7 @@ const PriceTracker = () => {
                 <div>
                   <h2 className="text-2xl font-bold mb-1">{selectedItem.name}</h2>
                   <div className="flex items-baseline gap-3">
-                    <span className="text-4xl font-mono font-bold text-white">${selectedItem.current}</span>
+                    <span className="text-4xl font-mono font-bold text-white">₹{selectedItem.current.toLocaleString('en-IN')}</span>
                     <span className={`flex items-center text-sm font-bold ${selectedItem.trend === 'up' ? 'text-red-500' : 'text-acid-green'}`}>
                       {selectedItem.trend === 'up' ? <ArrowUpRight className="w-4 h-4" /> : <ArrowDownRight className="w-4 h-4" />}
                       {selectedItem.diff} from retail
@@ -91,7 +91,7 @@ const PriceTracker = () => {
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
                   <XAxis dataKey="date" stroke="rgba(255,255,255,0.2)" tick={{fill: 'rgba(255,255,255,0.5)', fontSize: 12}} dy={10} axisLine={false} tickLine={false} />
-                  <YAxis stroke="rgba(255,255,255,0.2)" tick={{fill: 'rgba(255,255,255,0.5)', fontSize: 12, fontFamily: 'monospace'}} axisLine={false} tickLine={false} tickFormatter={(val) => `$${val}`} />
+                  <YAxis stroke="rgba(255,255,255,0.2)" tick={{fill: 'rgba(255,255,255,0.5)', fontSize: 12, fontFamily: 'monospace'}} axisLine={false} tickLine={false} tickFormatter={(val) => `₹${val.toLocaleString('en-IN')}`} />
                   <Tooltip content={<CustomTooltip />} cursor={{ stroke: 'rgba(255,255,255,0.1)', strokeWidth: 1, strokeDasharray: '5 5' }} />
                   <Area type="monotone" dataKey="price" stroke="#3B82F6" strokeWidth={3} fillOpacity={1} fill="url(#colorPrice)" activeDot={{ r: 6, fill: '#3B82F6', stroke: '#0E0E1C', strokeWidth: 2 }} />
                 </AreaChart>
@@ -99,7 +99,7 @@ const PriceTracker = () => {
             </div>
             
             <div className="mt-6 flex justify-between items-center pt-6 border-t border-white/5">
-              <span className="text-muted text-sm">Retail: ${selectedItem.retail}</span>
+              <span className="text-muted text-sm">Retail: ₹{selectedItem.retail.toLocaleString('en-IN')}</span>
               <div className="flex gap-2">
                 {['1M', '3M', '6M', '1Y', 'ALL'].map((tf, i) => (
                   <button key={tf} className={`px-3 py-1 rounded-md text-xs font-bold ${i === 2 ? 'bg-white/10 text-white' : 'text-muted hover:text-white'}`}>
@@ -127,7 +127,7 @@ const PriceTracker = () => {
                   <div className="flex-1 min-w-0">
                     <p className="font-bold text-sm mb-2 line-clamp-1 truncate">{item.name}</p>
                     <div className="flex justify-between items-end">
-                      <span className="font-mono font-bold text-lg">${item.current}</span>
+                      <span className="font-mono font-bold text-lg">₹{item.current.toLocaleString('en-IN')}</span>
                       <span className={`flex items-center text-xs font-bold ${item.trend === 'up' ? 'text-red-500' : 'text-acid-green'}`}>
                         {item.trend === 'up' ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
                         {item.diff}

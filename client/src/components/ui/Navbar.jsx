@@ -11,6 +11,9 @@ const Navbar = () => {
   const navigate = useNavigate();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const searchInputRef = useRef(null);
 
   const isHome = location.pathname === '/';
 
@@ -58,9 +61,41 @@ const Navbar = () => {
 
           {/* Actions */}
           <div className="flex items-center gap-4">
-            <button className="p-2 text-white/80 hover:text-white transition-colors hover:bg-white/5 rounded-full">
-              <Search className="w-5 h-5" />
-            </button>
+            <div className={`flex items-center transition-all overflow-hidden bg-white/5 rounded-full ${isSearchOpen ? 'w-48 px-3 py-1.5 border border-white/10' : 'w-9 h-9 border border-transparent'}`}>
+              <button 
+                onClick={() => {
+                  if (isSearchOpen && searchQuery) {
+                     navigate(`/discover?q=${encodeURIComponent(searchQuery)}`);
+                     setIsSearchOpen(false);
+                  } else {
+                     setIsSearchOpen(!isSearchOpen);
+                     if (!isSearchOpen) setTimeout(() => searchInputRef.current?.focus(), 100);
+                  }
+                }}
+                className={`flex-shrink-0 flex items-center justify-center text-white/80 hover:text-white transition-colors ${!isSearchOpen ? 'w-full h-full hover:bg-white/5 rounded-full' : 'mr-2'}`}
+              >
+                <Search className="w-5 h-5" />
+              </button>
+              {isSearchOpen && (
+                <input 
+                  type="text" 
+                  ref={searchInputRef}
+                  placeholder="Search..." 
+                  className="bg-transparent border-none outline-none text-white text-sm w-full"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && searchQuery) {
+                      navigate(`/discover?q=${encodeURIComponent(searchQuery)}`);
+                      setIsSearchOpen(false);
+                    }
+                  }}
+                  onBlur={() => {
+                    if (!searchQuery) setIsSearchOpen(false);
+                  }}
+                />
+              )}
+            </div>
             <Link to={user ? '/dashboard' : '/login'} className="p-2 text-white/80 hover:text-white transition-colors hover:bg-white/5 rounded-full relative">
               <Heart className="w-5 h-5" />
             </Link>

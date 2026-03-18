@@ -1,4 +1,5 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Filter, SlidersHorizontal, ChevronDown } from 'lucide-react';
 import SneakerCard from '../components/sneaker/SneakerCard';
@@ -8,13 +9,23 @@ const BRANDS = getBrands();
 const CATEGORIES = getPurposes();
 
 const Discover = () => {
+  const [searchParams] = useSearchParams();
+  const initialQuery = searchParams.get('q') || '';
+  
   const [showFilters, setShowFilters] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
+  
+  useEffect(() => {
+    const q = searchParams.get('q');
+    if (q !== null) {
+      setSearchQuery(q);
+    }
+  }, [searchParams]);
   
   // Filter States
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [selectedCategories, setSelectedCategories] = useState([]);
-  const [maxPrice, setMaxPrice] = useState(1000);
+  const [maxPrice, setMaxPrice] = useState(150000);
 
   const toggleBrand = (brand) => {
     setSelectedBrands(prev => 
@@ -136,14 +147,14 @@ const Discover = () => {
 
                 {/* Price Range */}
                 <div>
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-white/80 mb-4 flex justify-between">Max Price <span>${maxPrice}</span></h3>
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-white/80 mb-4 flex justify-between">Max Price <span>₹{maxPrice.toLocaleString('en-IN')}</span></h3>
                   <div className="px-2">
                     <input 
                       type="range" 
                       className="w-full accent-primary h-1 bg-white/10 rounded-lg appearance-none cursor-pointer" 
-                      min="50" 
-                      max="1500" 
-                      step="50"
+                      min="1000" 
+                      max="150000" 
+                      step="1000"
                       value={maxPrice}
                       onChange={(e) => setMaxPrice(Number(e.target.value))}
                     />
@@ -182,7 +193,7 @@ const Discover = () => {
                   setSearchQuery('');
                   setSelectedBrands([]);
                   setSelectedCategories([]);
-                  setMaxPrice(1000);
+                  setMaxPrice(150000);
                 }}
                 className="mt-6 px-6 py-2 rounded-full border border-white/20 hover:bg-white/5 transition-colors text-sm font-medium block"
               >

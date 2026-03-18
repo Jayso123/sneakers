@@ -101,7 +101,7 @@ const SneakerCard = ({ sneaker, matchScore }) => {
         
         <div className="mt-auto flex justify-between items-end">
           <span className="font-mono font-bold text-xl text-white">
-            ${sneaker.price}
+            ₹{sneaker.price.toLocaleString('en-IN')}
           </span>
           
           <div className="flex gap-1 justify-end">

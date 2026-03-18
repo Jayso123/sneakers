@@ -71,7 +71,7 @@ const Compare = () => {
                 {/* Data Rows */}
                 <div className="flex flex-col text-sm">
                   <div className="h-16 border-b border-white/5 flex items-center justify-center font-bold uppercase tracking-wider">{sneaker.brand}</div>
-                  <div className="h-16 border-b border-white/5 flex items-center justify-center font-mono font-bold text-neon-blue">${sneaker.price}</div>
+                  <div className="h-16 border-b border-white/5 flex items-center justify-center font-mono font-bold text-neon-blue">₹{sneaker.price.toLocaleString('en-IN')}</div>
                   <div className="h-16 border-b border-white/5 flex items-center justify-center capitalize">{sneaker.category}</div>
                   <div className="h-16 border-b border-white/5 flex items-center justify-center text-muted">
                     {sneaker.releaseDate ? new Date(sneaker.releaseDate).toLocaleDateString() : 'Unknown'}

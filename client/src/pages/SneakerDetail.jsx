@@ -93,7 +93,7 @@ const SneakerDetail = () => {
           <div className="flex flex-col py-4">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
               <h1 className="font-display font-bold text-4xl lg:text-5xl mb-2">{sneaker.name}</h1>
-              <p className="text-2xl font-mono text-neon-blue mb-6">${sneaker.price}</p>
+              <p className="text-2xl font-mono text-neon-blue mb-6">₹{sneaker.price.toLocaleString('en-IN')}</p>
               
               <p className="text-muted leading-relaxed mb-8">
                 {sneaker.description}
@@ -171,11 +171,11 @@ const SneakerDetail = () => {
                   </div>
                   <div>
                     <span className="text-muted block mb-1">Market Resale Price</span>
-                    <span className="font-mono text-red-500 font-bold">${sneaker.marketPrice}</span>
+                    <span className="font-mono text-red-500 font-bold">₹{sneaker.marketPrice.toLocaleString('en-IN')}</span>
                   </div>
                   <div>
                     <span className="text-muted block mb-1">Retail Price</span>
-                    <span className="font-mono">${sneaker.price}</span>
+                    <span className="font-mono">₹{sneaker.price.toLocaleString('en-IN')}</span>
                   </div>
                 </div>
               </div>

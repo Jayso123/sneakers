@@ -14,11 +14,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Mock data for display
 const mockSneakers = [
-  { id: 1, name: 'Air Max Pulse', brand: 'Nike', category: 'lifestyle', price: 150, imageUrl: '/images/sneakers/1.png' },
-  { id: 2, name: 'UltraBoost Light', brand: 'Adidas', category: 'running', price: 190, imageUrl: '/images/sneakers/2.png' },
-  { id: 3, name: '990v6 Core', brand: 'New Balance', category: 'lifestyle', price: 200, imageUrl: '/images/sneakers/3.png' },
-  { id: 4, name: 'XT-6 Advanced', brand: 'Salomon', category: 'trail', price: 210, imageUrl: '/images/sneakers/4.png' },
-  { id: 5, name: 'Gel-Kayano 30', brand: 'Asics', category: 'running', price: 160, imageUrl: '/images/sneakers/5.png' },
+  { id: 1, name: 'Air Max Pulse', brand: 'Nike', purpose: 'lifestyle', segment: 'streetwear', price: 15000, image: '/images/sneakers/1.png', colors: ['#ffffff', '#000000'] },
+  { id: 2, name: 'UltraBoost Light', brand: 'Adidas', purpose: 'running', segment: 'performance', price: 19000, image: '/images/sneakers/2.png', colors: ['#000000', '#ff0000'] },
+  { id: 3, name: '990v6 Core', brand: 'New Balance', purpose: 'lifestyle', segment: 'classic', price: 20000, image: '/images/sneakers/3.png', colors: ['#808080', '#ffffff'] },
+  { id: 4, name: 'XT-6 Advanced', brand: 'Salomon', purpose: 'trail', segment: 'outdoor', price: 21000, image: '/images/sneakers/4.png', colors: ['#000000', '#556b2f'] },
+  { id: 5, name: 'Gel-Kayano 30', brand: 'Asics', purpose: 'running', segment: 'performance', price: 16000, image: '/images/sneakers/5.png', colors: ['#0000ff', '#ffffff'] },
 ];
 
 const Landing = () => {
