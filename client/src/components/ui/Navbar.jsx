@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ShoppingBag, Search, Heart, LogOut, User, ChevronDown } from 'lucide-react';
+import { ShoppingBag, Search, Heart, LogOut, User, ChevronDown, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import useAuthStore from '../../store/authStore';
 import { toast } from 'sonner';
@@ -14,6 +14,7 @@ const Navbar = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isHome = location.pathname === '/';
 
@@ -161,9 +162,50 @@ const Navbar = () => {
                 Sign In
               </Link>
             )}
+
+            {/* Mobile Menu Button */}
+            <button 
+              className="md:hidden p-2 text-white/80 hover:text-white transition-colors hover:bg-white/5 rounded-full"
+              onClick={() => setMobileMenuOpen(true)}
+            >
+              <Menu className="w-6 h-6" />
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] bg-dark/95 backdrop-blur-xl md:hidden"
+          >
+            <div className="flex justify-between items-center h-20 px-4 sm:px-6">
+              <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-neon-blue flex items-center justify-center">
+                  <ShoppingBag className="w-5 h-5 text-white" />
+                </div>
+                <span className="font-display font-bold text-2xl text-white">Sneak<span className="text-primary">AI</span></span>
+              </Link>
+              <button 
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 text-white/80 hover:text-white bg-white/5 rounded-full"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+            <nav className="flex flex-col gap-6 p-8">
+              <Link to="/discover" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold text-white hover:text-primary transition-colors">Discover</Link>
+              <Link to="/recommendations" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold text-white hover:text-primary transition-colors">AI Picks</Link>
+              <Link to="/prices" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold text-white hover:text-primary transition-colors">Price Tracker</Link>
+              <Link to="/quiz" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-bold text-white hover:text-primary transition-colors">Style DNA</Link>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

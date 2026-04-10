@@ -64,7 +64,7 @@ const Landing = () => {
       <div className="absolute top-[40%] left-[-20%] w-[600px] h-[600px] bg-neon-blue/15 rounded-full blur-[150px] mix-blend-screen pointer-events-none" />
 
       {/* Hero Section */}
-      <section ref={containerRef} className="relative h-screen flex items-center pt-20">
+      <section ref={containerRef} className="relative min-h-screen flex items-center pt-24 lg:pt-20 pb-12 lg:pb-0">
         {/* Full-screen 3D Background */}
         <div className="absolute inset-0 z-0">
           <Canvas camera={{ position: [0, 0, 5], fov: 45 }} dpr={[1, 2]}>
@@ -86,7 +86,7 @@ const Landing = () => {
               <span className="text-sm font-medium tracking-wide">AI-Powered Sneaker Discovery</span>
             </motion.div>
 
-            <h1 className="font-display font-bold text-6xl sm:text-7xl lg:text-8xl leading-[1.1] tracking-tight mb-6">
+            <h1 className="font-display font-bold text-5xl sm:text-7xl lg:text-8xl leading-[1.1] tracking-tight mb-6">
               <div className="overflow-hidden">
                 <motion.span 
                   initial={{ opacity: 0, y: 50 }}
@@ -128,13 +128,13 @@ const Landing = () => {
               transition={{ duration: 0.6, delay: 1 }}
               className="flex flex-wrap items-center gap-4"
             >
-              <Link to="/quiz" className="group relative px-8 py-4 bg-primary rounded-full hover:bg-neon-purple text-white font-bold text-lg transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(124,58,237,0.4)] flex items-center gap-2 overflow-hidden">
+              <Link to="/quiz" className="group relative px-6 py-3 md:px-8 md:py-4 bg-primary rounded-full hover:bg-neon-purple text-white font-bold md:text-lg transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(124,58,237,0.4)] flex items-center gap-2 overflow-hidden">
                 <span className="relative z-10">Get Started</span>
                 <ArrowRight className="w-5 h-5 relative z-10 group-hover:translate-x-1 transition-transform" />
                 <div className="absolute inset-0 bg-gradient-to-r from-primary to-cyber-pink opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </Link>
               
-              <Link to="/discover" className="px-8 py-4 rounded-full border border-white/20 hover:border-primary/50 text-white font-medium text-lg transition-colors hover:bg-white/5 flex items-center gap-2 group">
+              <Link to="/discover" className="px-6 py-3 md:px-8 md:py-4 rounded-full border border-white/20 hover:border-primary/50 text-white font-medium md:text-lg transition-colors hover:bg-white/5 flex items-center gap-2 group">
                 Explore Sneakers
                 <ArrowRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-primary" />
               </Link>
@@ -154,7 +154,7 @@ const Landing = () => {
           </div>
 
           {/* Right Content - 3D Viewer */}
-          <div className="lg:col-span-6 h-[500px] lg:h-[700px] relative pointer-events-auto"
+          <div className="lg:col-span-6 h-[300px] md:h-[500px] lg:h-[700px] w-full relative pointer-events-auto"
                onMouseEnter={() => setIsHoveringCanvas(true)}
                onMouseLeave={() => setIsHoveringCanvas(false)}>
             <motion.div 
@@ -194,7 +194,7 @@ const Landing = () => {
       <section className="py-32 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
-            <h2 className="section-title text-4xl md:text-5xl font-display font-bold mb-6">How SneakAI Learns <span className="text-primary">You</span></h2>
+            <h2 className="section-title text-3xl md:text-5xl font-display font-bold mb-6">How SneakAI Learns <span className="text-primary">You</span></h2>
             <p className="text-muted text-lg max-w-2xl mx-auto">Our hybrid recommendation engine combines collaborative filtering with content-based analysis to find the exact silhouettes you'll love.</p>
           </div>
 
@@ -239,7 +239,7 @@ const Landing = () => {
       <section className="py-24 bg-surface/50 border-y border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 flex justify-between items-end">
           <div>
-            <h2 className="section-title text-4xl font-display font-bold mb-4">Curated <span className="text-neon-blue">Assortment</span></h2>
+            <h2 className="section-title text-3xl md:text-4xl font-display font-bold mb-4">Curated <span className="text-neon-blue">Assortment</span></h2>
             <p className="text-muted">The best sneakers on the market today.</p>
           </div>
           <Link to="/discover" className="text-primary hover:text-white font-medium flex items-center gap-2 transition-colors">
@@ -264,10 +264,10 @@ const Landing = () => {
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 z-[1]" />
         
         <div className="max-w-4xl mx-auto px-4 relative z-10 text-center">
-          <h2 className="text-5xl md:text-7xl font-display font-bold mb-6 drop-shadow-lg">Discover Your Sneaker DNA</h2>
+          <h2 className="text-4xl md:text-7xl font-display font-bold mb-6 drop-shadow-lg">Discover Your Sneaker DNA</h2>
           <p className="text-xl text-white/80 mb-12 max-w-2xl mx-auto">Create your unique profile in 60 seconds and instantly unlock a customized feed of sneakers you'll obsess over.</p>
           
-          <Link to="/quiz" className="inline-block px-10 py-5 bg-white text-dark rounded-full font-bold text-xl hover:scale-105 transition-transform duration-300 shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+          <Link to="/quiz" className="inline-block px-8 py-4 md:px-10 md:py-5 bg-white text-dark rounded-full font-bold text-lg md:text-xl hover:scale-105 transition-transform duration-300 shadow-[0_0_40px_rgba(255,255,255,0.3)]">
             Take the 60-Second Quiz →
           </Link>
         </div>

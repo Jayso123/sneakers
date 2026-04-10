@@ -67,7 +67,7 @@ const SneakerDetail = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Left: 3D Viewer or Image */}
-          <div className="relative h-[500px] lg:h-[700px] glass-card rounded-3xl overflow-hidden cursor-move flex items-center justify-center p-8 bg-gradient-to-br from-surface to-dark/50">
+          <div className="relative h-[350px] md:h-[500px] lg:h-[700px] glass-card rounded-3xl overflow-hidden cursor-move flex items-center justify-center p-8 bg-gradient-to-br from-surface to-dark/50">
             <div className="absolute top-4 left-4 z-10 flex gap-2">
               <div className="bg-dark/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold border border-white/10 uppercase tracking-widest text-white/70">
                 {sneaker.brand}
@@ -92,7 +92,7 @@ const SneakerDetail = () => {
           {/* Right: Details */}
           <div className="flex flex-col py-4">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-              <h1 className="font-display font-bold text-4xl lg:text-5xl mb-2">{sneaker.name}</h1>
+              <h1 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl mb-2">{sneaker.name}</h1>
               <p className="text-2xl font-mono text-neon-blue mb-6">₹{sneaker.price.toLocaleString('en-IN')}</p>
               
               <p className="text-muted leading-relaxed mb-8">

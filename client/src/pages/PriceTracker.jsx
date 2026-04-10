@@ -37,7 +37,7 @@ const PriceTracker = () => {
         
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6">
           <div>
-            <h1 className="font-display font-bold text-4xl mb-2 flex items-center gap-3">
+            <h1 className="font-display font-bold text-3xl md:text-4xl mb-2 flex items-center gap-3">
               Market Intelligence <TrendingUp className="w-8 h-8 text-primary" />
             </h1>
             <p className="text-muted">Track real-time pricing trends and set alerts for drops.</p>
@@ -64,9 +64,9 @@ const PriceTracker = () => {
                   <img src={selectedItem.imageUrl} alt={selectedItem.name} className="w-full h-full object-contain filter drop-shadow-md z-10" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold mb-1">{selectedItem.name}</h2>
+                  <h2 className="text-xl md:text-2xl font-bold mb-1">{selectedItem.name}</h2>
                   <div className="flex items-baseline gap-3">
-                    <span className="text-4xl font-mono font-bold text-white">₹{selectedItem.current.toLocaleString('en-IN')}</span>
+                    <span className="text-3xl md:text-4xl font-mono font-bold text-white">₹{selectedItem.current.toLocaleString('en-IN')}</span>
                     <span className={`flex items-center text-sm font-bold ${selectedItem.trend === 'up' ? 'text-red-500' : 'text-acid-green'}`}>
                       {selectedItem.trend === 'up' ? <ArrowUpRight className="w-4 h-4" /> : <ArrowDownRight className="w-4 h-4" />}
                       {selectedItem.diff} from retail
@@ -80,7 +80,7 @@ const PriceTracker = () => {
               </button>
             </div>
 
-            <div className="h-[400px] w-full mt-auto">
+            <div className="h-[250px] sm:h-[400px] w-full mt-auto">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={mockHistory} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
                   <defs>

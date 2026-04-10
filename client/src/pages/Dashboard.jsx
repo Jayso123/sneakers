@@ -101,7 +101,7 @@ const Dashboard = () => {
           
           {/* Sidebar Nav */}
           <aside className="lg:w-64 shrink-0">
-            <nav className="flex flex-col gap-2">
+            <nav className="flex flex-row lg:flex-col gap-2 overflow-x-auto hide-scrollbar pb-2 lg:pb-0">
               {[
                 { id: 'overview', icon: <User className="w-4 h-4" />, label: 'Profile Overview' },
                 { id: 'style', icon: <Fingerprint className="w-4 h-4" />, label: 'Style DNA' },
@@ -112,7 +112,7 @@ const Dashboard = () => {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm ${activeTab === tab.id ? 'bg-primary text-white shadow-[0_0_15px_rgba(124,58,237,0.3)]' : 'bg-white/5 text-muted hover:bg-white/10 hover:text-white'}`}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm whitespace-nowrap ${activeTab === tab.id ? 'bg-primary text-white shadow-[0_0_15px_rgba(124,58,237,0.3)]' : 'bg-white/5 text-muted hover:bg-white/10 hover:text-white'}`}
                 >
                   {tab.icon} {tab.label}
                   {tab.badge !== undefined && (

@@ -103,10 +103,10 @@ const Discover = () => {
         <AnimatePresence>
           {(showFilters || window.innerWidth > 1024) && (
             <motion.aside 
-              initial={{ width: 0, opacity: 0 }}
-              animate={{ width: 280, opacity: 1 }}
-              exit={{ width: 0, opacity: 0 }}
-              className="hidden lg:block shrink-0 overflow-y-auto max-h-[calc(100vh-160px)] sticky top-40 pr-4 hide-scrollbar"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="lg:w-[280px] lg:shrink-0 overflow-y-auto max-h-[50vh] lg:max-h-[calc(100vh-160px)] relative lg:sticky top-auto lg:top-40 pr-0 lg:pr-4 hide-scrollbar mb-8 lg:mb-0 bg-dark/80 lg:bg-transparent p-4 lg:p-0 rounded-2xl lg:rounded-none z-20 shadow-xl lg:shadow-none border border-white/10 lg:border-none"
             >
               <div className="space-y-8">
                 {/* Brand Filter */}
